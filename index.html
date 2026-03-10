@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Discovery App - 231A011034</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Movie Discovery App</h1>
+      <p>Khám phá phim theo thể loại, tìm kiếm nhanh và xem chi tiết.</p>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn-link" href="https://drive.google.com/file/d/1ujH3A2hsy01wOatiCio7ZDmz-uiBWcQw/view?usp=classroom_web&authuser=0" target="_blank" rel="noopener noreferrer">Kết quả Bài 30</a>
+      <label class="theme-switch" for="themeToggle">
+        <input id="themeToggle" type="checkbox" />
+        <span class="slider"></span>
+        <span class="switch-text">Chế độ tối</span>
+      </label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="filter-block">
+        <h2>Tìm kiếm phim</h2>
+        <input id="searchInput" type="text" placeholder="Nhập tên phim..." />
+        <p class="hint">Áp dụng debounce 400ms để tối ưu hiệu năng.</p>
+      </section>
+
+      <section class="filter-block">
+        <h2>Lọc theo thể loại</h2>
+        <div id="genreFilters" class="genre-list"></div>
+      </section>
+
+      <section class="filter-block summary">
+        <h2>Thống kê</h2>
+        <p>Tổng phim: <strong id="totalCount">0</strong></p>
+        <p>Hiển thị: <strong id="shownCount">0</strong></p>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div id="movieGrid" class="movie-grid"></div>
+      <p id="emptyState" class="empty-state" hidden>Không tìm thấy phim phù hợp với bộ lọc hiện tại.</p>
+    </section>
+  </main>
+
+  <div id="movieModal" class="modal" hidden>
+    <div class="modal-overlay" data-close-modal></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="closeModalBtn" class="close-btn" type="button" aria-label="Đóng">&times;</button>
+      <div class="modal-content">
+        <img id="modalPoster" src="" alt="Poster phim" />
+        <div>
+          <h3 id="modalTitle"></h3>
+          <p id="modalMeta" class="meta"></p>
+          <p><strong>Đạo diễn:</strong> <span id="modalDirector"></span></p>
+          <p><strong>Diễn viên:</strong> <span id="modalCast"></span></p>
+          <p id="modalPlot" class="plot"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
